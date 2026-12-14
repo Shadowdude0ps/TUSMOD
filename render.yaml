@@ -1,0 +1,26 @@
+services:
+  - type: worker            # Discord bots hold an outbound connection; they don't serve HTTP
+    name: modbot
+    runtime: python
+    plan: starter           # persistent disks need a paid instance
+    buildCommand: pip install -r requirements.txt
+    startCommand: python bot.py
+    disk:
+      name: modbot-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.3
+      - key: DATA_DIR
+        value: /var/data
+      - key: DISCORD_TOKEN
+        sync: false
+      - key: GUILD_ID
+        sync: false
+      - key: PUNISHMENT_LOG_CHANNEL_ID
+        sync: false
+      - key: STAFF_LOGS_CHANNEL_ID
+        sync: false
+      - key: PUNISHMENT_FORUM_ID
+        sync: false
